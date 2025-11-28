@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Tazhrat Ino</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. GENERAL STYLES --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff0f5; /* Very pale pink */
+            color: #5a2a3b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding-top: 30px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 750px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(214, 51, 108, 0.15);
+            text-align: center;
+            position: relative;
+            margin-bottom: 50px;
+            border: 2px solid #ffd1dc;
+        }
+
+        /* --- 2. HEADER --- */
+        .header {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe6eb 0%, #ffd1dc 100%);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .profile-pic {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(214, 51, 108, 0.2);
+            margin-right: 25px;
+            background-image: url('pfp.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-color: #ffb7c5;
+        }
+
+        .info h1 {
+            font-family: 'Pacifico', cursive;
+            margin: 0;
+            color: #d6336c;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .countdown {
+            margin-top: 8px;
+            font-size: 1em;
+            color: #a04660;
+            background: rgba(255,255,255,0.7);
+            padding: 6px 12px;
+            border-radius: 12px;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        /* --- 3. CSS KITTEN (EYE TRACKING & EMOTIONS) --- */
+        #kittenContainer {
+            height: 150px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: 20px;
+            z-index: 10;
+        }
+
+        .cat-head {
+            width: 130px;
+            height: 110px;
+            background-color: #ffad33; /* Orange */
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .ear {
+            width: 0; height: 0; 
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-bottom: 50px solid #ffad33;
+            position: absolute; top: -30px; z-index: -1;
+        }
+        .ear.left { left: 5px; transform: rotate(-20deg); }
+        .ear.right { right: 5px; transform: rotate(20deg); }
+
+        .eye {
+            width: 32px; height: 32px;
+            background: white; border-radius: 50%;
+            position: absolute; top: 40px; overflow: hidden;
+            border: 2px solid #f09f22;
+        }
+        .eye.left { left: 28px; } .eye.right { right: 28px; }
+
+        .pupil {
+            width: 14px; height: 14px;
+            background: #333; border-radius: 50%;
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.1s ease-out;
+        }
+
+        .nose {
+            width: 12px; height: 10px; background: #ff85a1;
+            border-radius: 50%; position: absolute; top: 78px; left: 59px;
+        }
+        .mouth {
+            width: 24px; height: 12px;
+            border-bottom: 3px solid #333;
+            border-radius: 0 0 15px 15px;
+            position: absolute; top: 82px; left: 53px;
+            transition: all 0.3s;
+        }
+
+        /* Happy/Love State */
+        .cat-head.love { background-color: #ffc2d1; }
+        .cat-head.love .eye { background: none; border: none; }
+        .cat-head.love .eye::after {
+            content: '😻'; font-size: 45px; position: absolute; top: -12px; left: -8px;
+        }
+        .cat-head.love .pupil { opacity: 0; }
+
+        /* Upset State (Sad) */
+        .cat-head.upset { background-color: #e0a899; }
+        .cat-head.upset .mouth {
+            border-bottom: none;
+            border-top: 3px solid #333;
+            border-radius: 15px 15px 0 0;
+            top: 90px;
+        }
+        /* Angry eyebrows for upset state */
+        .cat-head.upset .eye::before {
+            content: ''; position: absolute;
+            width: 40px; height: 10px; background: #e0a899;
+            top: -5px; z-index: 10;
+        }
+        .cat-head.upset .eye.left::before { transform: rotate(25deg); left: -5px;}
+        .cat-head.upset .eye.right::before { transform: rotate(-25deg); right: -5px;}
+
+
+        #kittenMessage {
+            position: absolute; top: -50px;
+            background: white; padding: 8px 20px;
+            border-radius: 20px; border: 2px solid #ffccd5;
+            font-weight: 700; color: #d6336c;
+            opacity: 0; transition: opacity 0.3s; pointer-events: none; white-space: nowrap;
+            box-shadow: 0 5px 15px rgba(214, 51, 108, 0.1);
+        }
+
+        /* --- 4. BUTTONS & PROMPT --- */
+        #promptArea { margin-top: 30px; min-height: 150px;}
+        .question { font-size: 1.5em; margin-bottom: 40px; font-weight: 600; color: #5a2a3b; }
+
+        .buttons-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-container {
+            position: absolute; /* Allows them to overlap initially and move independently */
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Initial positions relative to center */
+        #yesContainer { transform: translateX(-80px); }
+        #noContainer { transform: translateX(80px); z-index: 5; }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.2s, background-color 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #yesButton { background: linear-gradient(to right, #4cd137, #44bd32); color: white; }
+        #yesButton:hover { transform: scale(1.05) translateY(-3px); box-shadow: 0 12px 25px rgba(76, 209, 55, 0.3); }
+
+        #noButton { background: linear-gradient(to right, #e84118, #c23616); color: white; }
+        
+        .btn-label {
+            position: absolute;
+            top: -35px;
+            white-space: nowrap;
+            font-size: 0.9em;
+            font-weight: 700;
+            color: #d6336c;
+            text-shadow: 1px 1px 2px white;
+        }
+
+        #helperText {
+            position: absolute;
+            right: -140px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+            color: #4cd137;
+            font-size: 1.1em;
+            animation: pulse 1.5s infinite;
+            display: none; /* Hidden initially */
+        }
+        @keyframes pulse { 0%, 100% { transform: translateY(-50%) scale(1); } 50% { transform: translateY(-50%) scale(1.1); } }
+
+
+        /* --- 5. TULIP FRAME & LETTER ANIMATION --- */
+        #letterWrapper {
+            display: none; /* Hidden initially */
+            margin-top: 40px;
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* The Tulip Frame Container */
+        .tulip-frame {
+            /* Make sure tulips.png is in the same folder */
+            background-image: url('tulips.png'); 
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            padding: 60px 80px 110px 80px; /* Adjust padding to not cover text with flowers */
+            box-sizing: border-box;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* The Area where text unfurls */
+        #letterContentArea {
+            background-color: #fffbfb;
+            border: 2px dashed #ffb7c5;
+            padding: 30px;
+            box-shadow: inset 0 0 20px rgba(214, 51, 108, 0.05);
+            
+            /* Unfurl Animation setup */
+            transform-origin: top center;
+            transform: scaleY(0); /* Start closed */
+            opacity: 0;
+            transition: all 1.5s ease-in-out;
+        }
+
+        /* Class added by JS to trigger animation */
+        .unfurl-now {
+            transform: scaleY(1) !important;
+            opacity: 1 !important;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1em;
+            color: #5a2a3b;
+            line-height: 1.6;
+            text-align: left;
+            border: none; background: none; padding: 0; margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="profile-pic"></div>
+        <div class="info">
+            <h1 id="herName">Tazhrat Ino</h1>
+            <div class="countdown" id="countdown">Loading...</div>
+        </div>
+    </div>
+
+    <div id="kittenContainer">
+        <div id="kittenMessage"></div>
+        <div class="cat-head" id="cat">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="eye left"><div class="pupil"></div></div>
+            <div class="eye right"><div class="pupil"></div></div>
+            <div class="nose"></div>
+            <div class="mouth"></div>
+        </div>
+    </div>
+
+    <div id="promptArea">
+        <div class="question">Welcome back to me. If you want to fix things, press Yes. If not, press No.</div>
+        
+        <div class="buttons-wrapper">
+            <div class="btn-container" id="yesContainer">
+                <button class="btn" id="yesButton">Yes</button>
+            </div>
+            
+            <div class="btn-container" id="noContainer">
+                <div class="btn-label" id="noLabel"></div>
+                <button class="btn" id="noButton">No</button>
+                <div id="helperText">👉 click on yes</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="letterWrapper">
+        <div class="tulip-frame">
+            <div id="letterContentArea">
+                <pre id="finalLetterText"></pre>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // --- CONFIGURATION ---
+    const BIRTHDAY_MONTH = 11; // December (0-indexed)
+    const BIRTHDAY_DAY = 19;
+
+    // Elements
+    const cat = document.getElementById('cat');
+    const pupils = document.querySelectorAll('.pupil');
+    const kittenMsg = document.getElementById('kittenMessage');
+    const yesBtn = document.getElementById('yesButton');
+    const noContainer = document.getElementById('noContainer');
+    const noBtn = document.getElementById('noButton');
+    const noLabel = document.getElementById('noLabel');
+    const promptArea = document.getElementById('promptArea');
+    const letterWrapper = document.getElementById('letterWrapper');
+    const letterContentArea = document.getElementById('letterContentArea');
+    const finalLetterText = document.getElementById('finalLetterText');
+    const helperText = document.getElementById('helperText');
+
+    // --- 1. COUNTDOWN ---
+    function updateCountdown() {
+        const now = new Date();
+        let currentYear = now.getFullYear();
+        let bday = new Date(currentYear, BIRTHDAY_MONTH, BIRTHDAY_DAY);
+        if (now > bday) { bday.setFullYear(currentYear + 1); }
+
+        const diff = bday - now;
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerText = `${d}d ${h}h ${m}m ${s}s until your birthday! 🎁`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // --- 2. KITTEN EYE TRACKING ---
+    document.addEventListener('mousemove', (e) => {
+        if (cat.classList.contains('love')) return; // Don't track if heart eyes
+
+        const rekt = cat.getBoundingClientRect();
+        const catX = rekt.left + rekt.width / 2;
+        const catY = rekt.top + rekt.height / 2;
+        const angle = Math.atan2(e.clientY - catY, e.clientX - catX);
+        const force = 4;
+        pupils.forEach(pupil => {
+            const x = Math.cos(angle) * force;
+            const y = Math.sin(angle) * force;
+            pupil.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px)`;
+        });
+    });
+
+    // --- 3. KITTEN EMOTIONS (HOVER) ---
+    // Happy on Yes
+    yesBtn.addEventListener('mouseenter', () => {
+        if(noAttempts < 3) { // Only if not in final stage
+            cat.classList.add('love'); cat.classList.remove('upset');
+            kittenMsg.innerText = "Yay! Choose me! ❤️"; kittenMsg.style.opacity = 1;
+        }
+    });
+    yesBtn.addEventListener('mouseleave', () => {
+        cat.classList.remove('love'); kittenMsg.style.opacity = 0;
+    });
+
+    // Sad on No Container
+    noContainer.addEventListener('mouseenter', () => {
+         if(noAttempts < 3) { // Only show sad face before it turns into Yes
+            cat.classList.add('upset'); cat.classList.remove('love');
+            kittenMsg.innerText = "Please don't... 🥺"; kittenMsg.style.opacity = 1;
+         }
+    });
+    noContainer.addEventListener('mouseleave', () => {
+        cat.classList.remove('upset'); kittenMsg.style.opacity = 0;
+    });
+
+
+    // --- 4. THE "NO" BUTTON SEQUENCE ---
+    let noAttempts = 0;
+
+    noBtn.addEventListener('click', (e) => {
+        attemptsHandler();
+    });
+
+    function attemptsHandler() {
+        noAttempts++;
+        
+        if (noAttempts === 1) {
+            // Move Right/Up
+            noContainer.style.transform = 'translate(200px, -120px)';
+            noLabel.innerText = "nah uh i cant let u reject";
+        } 
+        else if (noAttempts === 2) {
+             // Move Left/Down
+            noContainer.style.transform = 'translate(-200px, 120px)';
+            noLabel.innerText = "sweetheart, i said i cant let u reject";
+        } 
+        else if (noAttempts === 3) {
+            // Move back next to Yes
+            noContainer.style.transform = 'translate(80px, 0)'; // Original position
+            noLabel.innerText = "okay babe, thats enough i know u love teasing me, here is the letter already";
+            
+            // Change No button to a Yes button look-alike
+            noBtn.innerText = "Yes";
+            noBtn.style.background = "linear-gradient(to right, #4cd137, #44bd32)"; // Green color
+            
+            // Show helper text
+            helperText.style.display = "block";
+
+            // Change click action to load letter
+            noBtn.onclick = loadLetterAction; 
+            
+            // Make kitten happy permanently
+            cat.classList.add('love'); cat.classList.remove('upset');
+            kittenMsg.innerText = "I knew it! ❤️"; kittenMsg.style.opacity = 1;
+        }
+    }
+
+    // --- 5. LETTER LOADING & ANIMATION ---
+    yesBtn.addEventListener('click', loadLetterAction);
+
+    function loadLetterAction() {
+        fetch('note.txt')
+            .then(res => {
+                if(!res.ok) throw new Error("Could not find note.txt");
+                return res.text();
+            })
+            .then(text => {
+                // 1. Hide prompt
+                promptArea.style.display = 'none';
+                
+                // 2. Finalize happy cat state
+                cat.classList.add('love'); cat.classList.remove('upset');
+                kittenMsg.innerText = "For you, my love 💖"; kittenMsg.style.opacity = 1;
+
+                // 3. Insert text
+                finalLetterText.innerText = text;
+                
+                // 4. Show wrapper and trigger unfurl animation
+                letterWrapper.style.display = 'block';
+                // Small timeout to ensure display:block is registered before adding animation class
+                setTimeout(() => {
+                     letterContentArea.classList.add('unfurl-now');
+                }, 100);
+               
+            })
+            .catch(err => {
+                alert("Error: Please make sure 'note.txt' is in the folder.");
+            });
+    }
+</script>
+</body>
+</html>
